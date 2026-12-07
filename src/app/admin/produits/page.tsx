@@ -1,4 +1,5 @@
 "use client";
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
@@ -83,7 +84,7 @@ export default function AdminProducts(){
 
  return (
    <main className="container py-12">
-     <button onClick={()=>router.push("/admin")} className="text-sm font-bold text-emerald-700">← Tableau de bord</button>
+     <button onClick={()=>router.push("/admin")} className="inline-flex items-center gap-1 text-sm font-bold text-brand-700"><ArrowLeft size={16} aria-hidden="true" /> Tableau de bord</button>
      <h1 className="mt-3 text-4xl font-black">Gestion des produits</h1>
      
      <form onSubmit={add} className="mt-8 grid gap-4 rounded-2xl bg-white p-6 md:grid-cols-2">
@@ -101,15 +102,15 @@ export default function AdminProducts(){
            accept="image/*" 
            onChange={uploadImage} 
            disabled={uploading}
-           className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
+           className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-brand-100 file:text-brand-700 hover:file:bg-brand-100"
          />
-         {uploading && <p className="text-xs text-emerald-600 mt-1">Upload en cours...</p>}
+         {uploading && <p className="text-xs text-brand-600 mt-1">Upload en cours...</p>}
          {form.image_url && <p className="text-xs text-green-600 mt-1">Image prête !</p>}
        </div>
 
        <textarea placeholder="Description" value={form.description} onChange={e=>setForm({...form,description:e.target.value})} className="rounded-xl border p-3 md:col-span-2"/>
        
-       <button disabled={busy || uploading} className="rounded-xl bg-emerald-600 p-3 font-bold text-white md:col-span-2">
+       <button disabled={busy || uploading} className="rounded-xl bg-brand-600 p-3 font-bold text-white md:col-span-2">
          {busy ? "Ajout..." : "Ajouter le produit"}
        </button>
        
