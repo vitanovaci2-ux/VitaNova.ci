@@ -1,15 +1,61 @@
 import Link from "next/link";
-import { ArrowRight, Truck, ShieldCheck, CreditCard } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
-import { ProductCard } from "@/components/product-card";
-import type { Product } from "@/lib/types";
 
-export default async function HomePage() {
-  let products: Product[] = [];
-  try { const supabase = await createClient(); const { data } = await supabase.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false}).limit(8); products = (data || []) as Product[]; } catch {}
-  return <main>
-    <section className="bg-gradient-to-br from-emerald-50 via-white to-green-100 py-16 md:py-24"><div className="container grid items-center gap-10 md:grid-cols-[1.15fr_.85fr]"><div><span className="inline-flex rounded-full bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-700 shadow-sm">Bienvenue chez VitaNova</span><h1 className="mt-6 max-w-2xl text-4xl font-black leading-tight tracking-tight text-slate-900 md:text-6xl">Tout ce qu'il vous faut, <span className="text-emerald-600">au même endroit.</span></h1><p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">Découvrez notre sélection d'articles et commandez facilement depuis Abidjan ou partout en Côte d'Ivoire.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/produits" className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-700">Découvrir la boutique <ArrowRight size={18}/></Link><Link href="/suivi" className="rounded-xl border border-slate-200 bg-white px-6 py-4 font-bold">Suivre ma commande</Link></div></div><div className="relative"><div className="absolute -inset-4 rounded-[2rem] bg-emerald-200/50 blur-2xl"/><div className="relative grid aspect-square place-items-center rounded-[2rem] bg-emerald-700 text-center text-white shadow-soft"><div><div className="text-8xl">🛍️</div><div className="mt-5 text-3xl font-black">VitaNova.ci</div><p className="mt-2 text-emerald-100">Le plaisir de bien choisir.</p></div></div></div></div></section>
-    <section className="container grid gap-4 py-10 md:grid-cols-3">{[{icon:<Truck/>,title:"Livraison en Côte d'Ivoire",desc:"Abidjan et autres villes"},{icon:<ShieldCheck/>,title:"Commande simple",desc:"Sans création de compte"},{icon:<CreditCard/>,title:"Paiement flexible",desc:"À la livraison ou Mobile Money"}].map(x=><div key={x.title} className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5"><div className="rounded-xl bg-emerald-50 p-3 text-emerald-700">{x.icon}</div><div><div className="font-bold">{x.title}</div><div className="text-sm text-slate-500">{x.desc}</div></div></div>)}</section>
-    <section className="container py-10"><div className="mb-7 flex items-end justify-between"><div><p className="text-sm font-bold uppercase tracking-widest text-emerald-600">Notre sélection</p><h2 className="mt-2 text-3xl font-black">Les nouveautés</h2></div><Link href="/produits" className="text-sm font-bold text-emerald-700">Tout voir →</Link></div>{products.length?<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">{products.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<div className="rounded-2xl border border-dashed border-emerald-200 bg-white p-12 text-center"><div className="text-5xl">📦</div><h3 className="mt-4 text-xl font-bold">La boutique se prépare</h3><p className="mt-2 text-slate-500">Les premiers articles apparaîtront ici dès leur ajout dans l'administration.</p><Link href="/produits" className="mt-5 inline-block font-bold text-emerald-700">Voir la boutique</Link></div>}</section>
-  </main>;
+export default function Home() {
+  return (
+    <main className="min-h-screen">
+      {/* Section Hero (Bannière principale) */}
+      <section className="relative bg-white overflow-hidden">
+        <div className="container mx-auto px-6 py-20 lg:py-32 flex flex-col lg:flex-row items-center gap-12">
+          
+          {/* Texte à gauche */}
+          <div className="flex-1 text-center lg:text-left">
+            <h1 className="text-4xl lg:text-6xl font-black text-brand-600 leading-tight">
+              Votre bien-être, <br />
+              <span className="text-brand-gold">notre priorité.</span>
+            </h1>
+            <p className="mt-6 text-lg text-slate-600 max-w-lg mx-auto lg:mx-0">
+              Vitamines, Minéraux et Compléments alimentaires de qualité supérieure pour toute la famille.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <Link href="/produits" className="rounded-xl bg-brand-600 px-8 py-4 font-bold text-white shadow-lg hover:bg-brand-700 transition">
+                Découvrir nos produits →
+              </Link>
+            </div>
+          </div>
+
+          {/* Image à droite */}
+          <div className="flex-1 relative">
+            <div className="absolute inset-0 bg-brand-100 rounded-full blur-3xl opacity-50 transform scale-110"></div>
+            {/* Remplacez cette URL par la photo d'une pharmacienne ou d'un client souriant */}
+            <img 
+              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+              alt="Femme souriante avec des compléments" 
+              className="relative z-10 rounded-3xl shadow-soft object-cover h-[500px] w-full"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Section Avantages (Qualité, Livraison, etc.) */}
+      <section className="bg-brand-50 py-16">
+        <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="bg-white p-8 rounded-2xl shadow-sm text-center">
+            <span className="text-4xl mb-4 block">✅</span>
+            <h3 className="text-xl font-bold text-brand-600">Qualité Garantie</h3>
+            <p className="mt-2 text-slate-500">Des produits certifiés et testés en laboratoire.</p>
+          </div>
+          <div className="bg-white p-8 rounded-2xl shadow-sm text-center">
+            <span className="text-4xl mb-4 block">🚚</span>
+            <h3 className="text-xl font-bold text-brand-600">Livraison Rapide</h3>
+            <p className="mt-2 text-slate-500">Livraison partout en Côte d'Ivoire sous 24/48h.</p>
+          </div>
+          <div className="bg-white p-8 rounded-2xl shadow-sm text-center">
+            <span className="text-4xl mb-4 block">💬</span>
+            <h3 className="text-xl font-bold text-brand-600">Support Client</h3>
+            <p className="mt-2 text-slate-500">Une équipe à votre écoute pour vous conseiller.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }

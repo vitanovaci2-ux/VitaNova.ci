@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import { Montserrat, Pacifico } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/components/cart-provider";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
+
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
+const pacifico = Pacifico({ weight: "400", subsets: ["latin"], variable: "--font-pacifico" });
 
 export const metadata: Metadata = {
-  title: "VitaNova.ci | Votre boutique en ligne",
-  description: "Découvrez une sélection d'articles pour votre quotidien. Commandez simplement partout en Côte d'Ivoire."
+  title: "VitaNova.ci - Votre bien-être, notre priorité",
+  description: "Vitamines, Minéraux et Compléments alimentaires de qualité.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="fr"><body><CartProvider><Header />{children}<Footer /></CartProvider></body></html>;
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr" className={`${montserrat.variable} ${pacifico.variable}`}>
+      <body className="font-sans bg-brand-50 text-slate-800">{children}</body>
+    </html>
+  );
 }
