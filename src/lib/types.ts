@@ -15,6 +15,7 @@ export type SiteSettings = {
   email: string | null;
   address: string | null;
   opening_hours: string | null;
+  facebook_url: string | null;
 };
 
 export type FaqItem = {

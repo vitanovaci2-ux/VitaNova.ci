@@ -10,10 +10,11 @@ export const defaultSettings: SiteSettings = {
   email: null,
   address: null,
   opening_hours: null,
+  facebook_url: null,
 };
 
 // Client public (sans cookies) : permet de garder les pages statiques/mises en cache.
-function publicClient() {
+export function publicClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return null;

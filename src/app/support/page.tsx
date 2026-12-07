@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { LucideIcon } from "lucide-react";
-import { ChevronDown, Clock, LifeBuoy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ChevronDown, Clock, Facebook, LifeBuoy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getFaq, getSiteSettings } from "@/lib/site-settings";
 import { SupportForm } from "@/components/support-form";
 import { SupportTrack } from "@/components/support-track";
@@ -25,6 +25,8 @@ export default async function SupportPage() {
     contacts.push({ icon: MessageCircle, label: "WhatsApp", value: settings.whatsapp ?? "", href: `https://wa.me/${whatsappDigits}` });
   if (settings.email)
     contacts.push({ icon: Mail, label: "E-mail", value: settings.email, href: `mailto:${settings.email}` });
+  if (settings.facebook_url)
+    contacts.push({ icon: Facebook, label: "Facebook", value: "Notre page Facebook", href: settings.facebook_url });
   if (settings.address)
     contacts.push({ icon: MapPin, label: "Adresse", value: settings.address });
   if (settings.opening_hours)

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Info, LifeBuoy, Package, ShoppingBag } from "lucide-react";
+import { Facebook, Info, LifeBuoy, Package, ShoppingBag } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function AdminPage() {
@@ -44,6 +44,7 @@ export default async function AdminPage() {
       icon: LifeBuoy,
       primary: false,
     },
+    { href: "/admin/facebook", label: "Publications Facebook", icon: Facebook, primary: false },
     { href: "/admin/infos", label: "Infos du site", icon: Info, primary: false },
   ];
 

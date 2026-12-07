@@ -44,6 +44,7 @@ function SettingsForm() {
           email: clean(s.email),
           address: clean(s.address),
           opening_hours: clean(s.opening_hours),
+          facebook_url: clean(s.facebook_url),
           updated_at: new Date().toISOString(),
         },
         { onConflict: "id" }
@@ -97,6 +98,10 @@ function SettingsForm() {
           <input value={text(s.address)} onChange={(e) => set("address", e.target.value)} placeholder="Abidjan, Cocody" className={fieldClass} />
         </label>
       </div>
+      <label className="block text-sm font-semibold">
+        Lien de votre page Facebook
+        <input type="url" value={text(s.facebook_url)} onChange={(e) => set("facebook_url", e.target.value)} placeholder="https://www.facebook.com/votre-page" className={fieldClass} />
+      </label>
       <label className="block text-sm font-semibold">
         Horaires
         <input value={text(s.opening_hours)} onChange={(e) => set("opening_hours", e.target.value)} placeholder="Lun - Sam : 8h - 19h" className={fieldClass} />

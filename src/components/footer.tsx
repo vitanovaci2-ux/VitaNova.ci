@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getSiteSettings } from "@/lib/site-settings";
 
 const navLinks = [
@@ -84,6 +84,14 @@ export async function Footer() {
               <li className="flex items-start gap-2">
                 <Clock size={16} className="mt-0.5 shrink-0 text-brand-gold" aria-hidden="true" />
                 <span>{s.opening_hours}</span>
+              </li>
+            )}
+            {s.facebook_url && (
+              <li className="flex items-start gap-2">
+                <Facebook size={16} className="mt-0.5 shrink-0 text-brand-gold" aria-hidden="true" />
+                <a href={s.facebook_url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold">
+                  Notre page Facebook
+                </a>
               </li>
             )}
             <li>

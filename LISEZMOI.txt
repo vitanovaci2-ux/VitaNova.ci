@@ -1,24 +1,19 @@
-VitaNova.ci - Package de mise a jour (charte graphique + support client + infos admin)
+VitaNova.ci - Package de mise a jour (charte + support client + infos admin + Facebook)
 ======================================================================================
 
 INSTALLATION
-1. Copiez le contenu de ce dossier a la racine de votre projet (meme arborescence),
-   en remplacant les fichiers existants.
-2. SUPABASE : ouvrez Supabase > SQL Editor, collez et executez le fichier
-   supabase/support_and_infos.sql (une seule fois). Il cree :
-   - site_settings : annonce, telephone, WhatsApp, e-mail, adresse, horaires
-   - faq_items     : questions frequentes gerees par l'admin
-   - support_tickets : demandes des clients (visibles uniquement par l'admin)
-   Le site continue de fonctionner meme si ce script n'est pas encore execute.
-3. Supprimez le dossier .next puis : npm run dev  (ou git push pour Render).
+1. Copiez le contenu de ce dossier a la racine de votre projet (remplacer les fichiers).
+2. Supabase > SQL Editor : executez dans cet ordre (une seule fois chacun)
+     a) supabase/support_and_infos.sql   (support client, infos du site, FAQ)
+     b) supabase/facebook.sql            (champ "lien de la page Facebook")
+3. Render > Environment : NEXT_PUBLIC_SITE_URL = https://vitanova-ci.onrender.com
+4. Supprimez .next puis npm run dev, ou git push pour redeployer sur Render.
 
-NOUVEAUTES
-- Affichage adaptatif (mobile / tablette / ordinateur) via Tailwind responsive + viewport.
-- /support : coordonnees, formulaire de demande, FAQ, suivi de la reponse (reference + telephone).
-- /admin/support : liste des demandes, reponse visible par le client, statuts, suppression.
-- /admin/infos : annonce en haut du site, coordonnees, horaires, gestion de la FAQ.
-- Tableau de bord admin : compteur des demandes a traiter + nouveaux raccourcis.
-- Pied de page (footer) active sur tout le site, alimente par les infos admin.
-- Charte vert/or sur tout le site, icones lucide-react (aucun emoji).
-
-NOTE : les modifications faites dans /admin/infos apparaissent sur le site apres ~1 minute (cache).
+FACEBOOK
+- Chaque page produit affiche maintenant un apercu riche (photo, nom, prix) quand son lien est partage.
+- /admin/facebook : liens produits prets a coller sous vos publications (avec suivi de campagne),
+  et texte de publication pret a copier.
+- /catalogue.csv : flux produits pour le Gestionnaire de catalogue Meta (Facebook / Instagram).
+- /admin/infos : renseignez le lien de votre page Facebook (affiche dans le footer et le Support).
+- Apres deploiement, testez un lien avec l'outil "Debogueur de partage" de Facebook
+  (developers.facebook.com/tools/debug) et cliquez sur "Scrape Again" si l'apercu est ancien.
