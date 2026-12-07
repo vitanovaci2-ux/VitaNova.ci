@@ -1,0 +1,24 @@
+VitaNova.ci - Package de mise a jour (charte graphique + support client + infos admin)
+======================================================================================
+
+INSTALLATION
+1. Copiez le contenu de ce dossier a la racine de votre projet (meme arborescence),
+   en remplacant les fichiers existants.
+2. SUPABASE : ouvrez Supabase > SQL Editor, collez et executez le fichier
+   supabase/support_and_infos.sql (une seule fois). Il cree :
+   - site_settings : annonce, telephone, WhatsApp, e-mail, adresse, horaires
+   - faq_items     : questions frequentes gerees par l'admin
+   - support_tickets : demandes des clients (visibles uniquement par l'admin)
+   Le site continue de fonctionner meme si ce script n'est pas encore execute.
+3. Supprimez le dossier .next puis : npm run dev  (ou git push pour Render).
+
+NOUVEAUTES
+- Affichage adaptatif (mobile / tablette / ordinateur) via Tailwind responsive + viewport.
+- /support : coordonnees, formulaire de demande, FAQ, suivi de la reponse (reference + telephone).
+- /admin/support : liste des demandes, reponse visible par le client, statuts, suppression.
+- /admin/infos : annonce en haut du site, coordonnees, horaires, gestion de la FAQ.
+- Tableau de bord admin : compteur des demandes a traiter + nouveaux raccourcis.
+- Pied de page (footer) active sur tout le site, alimente par les infos admin.
+- Charte vert/or sur tout le site, icones lucide-react (aucun emoji).
+
+NOTE : les modifications faites dans /admin/infos apparaissent sur le site apres ~1 minute (cache).
