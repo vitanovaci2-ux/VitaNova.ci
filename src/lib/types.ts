@@ -25,3 +25,20 @@ export type FaqItem = {
   is_published: boolean;
   created_at: string;
 };
+
+export type TicketStatus = "new" | "in_progress" | "resolved";
+
+export type SupportTicket = {
+  id: string;
+  reference: string;
+  customer_name: string;
+  phone: string;
+  email: string | null;
+  order_reference: string | null;
+  topic: "commande" | "livraison" | "produit" | "paiement" | "autre";
+  message: string;
+  status: TicketStatus;
+  admin_reply: string | null;
+  replied_at: string | null;
+  created_at: string;
+};
