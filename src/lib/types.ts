@@ -28,6 +28,8 @@ export type FaqItem = {
 
 export type TicketStatus = "new" | "in_progress" | "resolved";
 
+export type TicketTopic = "commande" | "livraison" | "produit" | "paiement" | "autre";
+
 export type SupportTicket = {
   id: string;
   reference: string;
@@ -35,7 +37,7 @@ export type SupportTicket = {
   phone: string;
   email: string | null;
   order_reference: string | null;
-  topic: "commande" | "livraison" | "produit" | "paiement" | "autre";
+  topic: TicketTopic;
   message: string;
   status: TicketStatus;
   admin_reply: string | null;
