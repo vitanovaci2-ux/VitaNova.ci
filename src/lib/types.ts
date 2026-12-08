@@ -5,7 +5,7 @@ export type Product = {
 };
 
 export type SiteSettings = {
-  id: number;
+  id?: number;
   announcement: string | null;
   announcement_active: boolean;
   phone: string | null;
@@ -14,7 +14,7 @@ export type SiteSettings = {
   address: string | null;
   opening_hours: string | null;
   facebook_url: string | null;
-  updated_at: string;
+  updated_at?: string;
 };
 
 export type FaqItem = {
