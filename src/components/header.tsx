@@ -11,7 +11,6 @@ const links = [
   { href: "/", label: "Accueil" },
   { href: "/produits", label: "Boutique" },
   { href: "/suivi", label: "Suivre ma commande" },
-  { href: "/support", label: "Support" },
 ] as const;
 
 export function Header() {
