@@ -3,3 +3,25 @@ export type Product = {
   price: number; compare_at_price: number | null; image_url: string | null;
   stock: number; category_id: string | null; is_active: boolean;
 };
+
+export type SiteSettings = {
+  id: number;
+  announcement: string | null;
+  announcement_active: boolean;
+  phone: string | null;
+  whatsapp: string | null;
+  email: string | null;
+  address: string | null;
+  opening_hours: string | null;
+  facebook_url: string | null;
+  updated_at: string;
+};
+
+export type FaqItem = {
+  id: string;
+  question: string;
+  answer: string;
+  position: number;
+  is_published: boolean;
+  created_at: string;
+};
