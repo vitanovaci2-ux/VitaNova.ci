@@ -44,3 +44,13 @@ export type SupportTicket = {
   replied_at: string | null;
   created_at: string;
 };
+
+export type TrackedTicket = {
+  reference: string;
+  topic: TicketTopic;
+  message: string;
+  status: TicketStatus;
+  admin_reply: string | null;
+  replied_at: string | null;
+  created_at: string;
+};
