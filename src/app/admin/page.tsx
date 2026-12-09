@@ -37,7 +37,7 @@ export default async function AdminPage(){
        )}
      </div>
      
-     {/* NOUVEAU : Ajout du bouton Livraison */}
+     {/* Les boutons d'administration */}
      <div className="mt-8 flex flex-wrap gap-3">
        <Link className="rounded-xl bg-brand-600 px-5 py-3 font-bold text-white" href="/admin/produits">
          Gérer les produits
@@ -47,6 +47,10 @@ export default async function AdminPage(){
        </Link>
        <Link className="rounded-xl border bg-white px-5 py-3 font-bold" href="/admin/livraison">
          Gérer les frais de livraison
+       </Link>
+       {/* NOUVEAU : Bouton pour modifier le mot de passe */}
+       <Link className="rounded-xl border bg-white px-5 py-3 font-bold text-slate-700" href="/admin/mot-de-passe">
+         Modifier mon mot de passe
        </Link>
      </div>
      
