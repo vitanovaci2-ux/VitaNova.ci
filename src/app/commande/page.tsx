@@ -8,11 +8,9 @@ import { useRouter } from "next/navigation";
 export default function CheckoutPage(){
  const {lines,total,clear}=useCart(); const router=useRouter();
  
- // NOUVEAU : États pour gérer les zones et les frais de livraison
  const [zones, setZones] = useState<any[]>([]);
  const [shippingFee, setShippingFee] = useState<number>(0);
 
- // NOUVEAU : Récupération des zones depuis Supabase
  useEffect(() => {
    const fetchZones = async () => {
      const supabase = createClient();
@@ -25,7 +23,6 @@ export default function CheckoutPage(){
  const [form,setForm]=useState({full_name:"",phone:"",email:"",city:"Abidjan",district:"",address:"",notes:"",payment_method:"cash_on_delivery"});
  const [busy,setBusy]=useState(false); const [error,setError]=useState("");
  
- // NOUVEAU : Mise à jour de la fonction change pour calculer les frais
  const change=(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>)=>{
    const { name, value } = e.target;
    setForm({...form,[name]:value});
@@ -40,11 +37,14 @@ export default function CheckoutPage(){
   e.preventDefault();setError("");if(!lines.length)return;setBusy(true);
   try{
    const supabase=createClient();
-   const grandTotal = total + shippingFee; // Le total inclut la livraison
+   const grandTotal = total + shippingFee;
+
+   // NOUVEAU : On nettoie le numéro de téléphone (retire espaces, tirets, points, parenthèses)
+   const cleanPhone = form.phone.replace(/[\s\-\.\(\)]/g, '');
 
    const payload={
      customer_name:form.full_name,
-     phone:form.phone,
+     phone: cleanPhone, // Utilisation du numéro nettoyé
      email:form.email||null,
      city:form.city,
      district:form.district,
@@ -53,12 +53,20 @@ export default function CheckoutPage(){
      payment_method:form.payment_method,
      status:"pending",
      total_amount:grandTotal, 
-     shipping_fee: shippingFee, // NOUVEAU
+     shipping_fee: shippingFee,
      currency:"XOF",
      items:lines.map(x=>({product_id:x.product.id,name:x.product.name,unit_price:x.product.price,quantity:x.quantity}))
    };
+   
    const {data,error}=await supabase.rpc("create_public_order",{order_data:payload});
    if(error)throw error;
+
+   // Notification Push gratuite (via ntfy.sh)
+   fetch('https://ntfy.sh/vitanova-commandes-secret-2026', {
+     method: 'POST',
+     body: `Nouvelle commande !\nRéf: ${data}\nClient: ${form.full_name}\nTotal: ${grandTotal} FCFA\nVille: ${form.city}`
+   }).catch(err => console.error("Erreur notification:", err));
+
    clear();router.push(`/commande/confirmation?ref=${encodeURIComponent(data)}`);
   }catch(err){setError(err instanceof Error?err.message:"Impossible d'enregistrer la commande. Vérifiez la configuration Supabase.");}
   finally{setBusy(false);}
@@ -79,7 +87,6 @@ export default function CheckoutPage(){
            <Field label="Ville *" name="city" value={form.city} onChange={change} required/>
          </div>
          
-         {/* NOUVEAU : Menu déroulant pour les zones de livraison */}
          <label className="block text-sm font-semibold">
            Commune / Zone de livraison *
            <select name="district" value={form.district} onChange={change} required className="mt-2 w-full rounded-xl border border-slate-200 p-3">
@@ -119,7 +126,6 @@ export default function CheckoutPage(){
            </div>
          )}
          
-         {/* NOUVEAU : Affichage des frais de livraison */}
          <div className="mt-6 space-y-2 border-t pt-4 text-sm">
            <div className="flex justify-between text-slate-500">
              <span>Sous-total articles</span>
